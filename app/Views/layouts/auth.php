@@ -10,6 +10,7 @@ declare(strict_types=1);
 <html lang="id">
 <head>
     <meta charset="utf-8">
+    <?php if (config('app.demo')): ?><meta name="robots" content="noindex, nofollow"><?php endif; /* demo: jangan diindeks mesin pencari */ ?>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#172a35">
     <title><?= e($title ?? 'Masuk') ?> · <?= e(config('app.name')) ?></title>

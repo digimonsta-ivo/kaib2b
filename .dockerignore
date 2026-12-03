@@ -1,0 +1,7 @@
+.env
+.git
+.DS_Store
+storage/logs/*.log
+storage/cache/*
+storage/uploads/*
+database/app.sqlite

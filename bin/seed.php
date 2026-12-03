@@ -4,7 +4,8 @@ declare(strict_types=1);
 
 /**
  * CLI pengisi data contoh.
- *   php bin/seed.php   -> kosongkan semua tabel lalu isi ulang data demo
+ *   php bin/seed.php             -> kosongkan semua tabel lalu isi ulang data demo
+ *   php bin/seed.php --if-empty  -> isi hanya jika belum ada data (dipakai saat container start)
  * Urutan: data master (stasiun, kereta, jadwal) -> perusahaan & karyawan -> program & pesanan.
  */
 
@@ -15,6 +16,12 @@ use App\Core\Database;
 
 $started = microtime(true);
 $db = Database::connection();
+
+// --if-empty: jangan menimpa data yang sudah dipakai (mis. setelah redeploy di Railway)
+if (in_array('--if-empty', $argv, true) && (int) Database::value('SELECT COUNT(*) FROM companies') > 0) {
+    echo "• Data sudah ada, seeding dilewati (--if-empty)\n";
+    exit(0);
+}
 
 // Langkah 1: kosongkan tabel (urutan bebas karena FK dimatikan sementara)
 $db->exec('SET FOREIGN_KEY_CHECKS = 0');

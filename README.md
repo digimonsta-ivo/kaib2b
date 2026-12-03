@@ -75,6 +75,25 @@ Buka **https://kaib2b.test**. Untuk membatalkan: `valet unsecure kaib2b` dan `va
 
 Reset database dari nol: `php bin/migrate.php --fresh && php bin/seed.php`.
 
+## Deploy ke Railway (online tanpa laptop)
+
+Repo ini sudah berisi `Dockerfile`, `docker/start.sh`, dan `railway.json`. Saat container start,
+`docker/start.sh` menunggu database, menjalankan migrasi, mengisi data demo **hanya jika database
+masih kosong** (`php bin/seed.php --if-empty`), lalu menyalakan server PHP di port `$PORT`.
+
+1. Buka https://railway.com, login dengan GitHub.
+2. **New Project → Deploy from GitHub repo** → pilih repo ini.
+3. Di project yang sama: **Create → Database → MySQL**.
+4. Buka service aplikasi → **Variables** → tambahkan `MYSQL_URL` dengan nilai `${{MySQL.MYSQL_URL}}`.
+   Opsional: `APP_URL=https://<domain-anda>`, `DEMO_MODE=false` untuk menyembunyikan akun demo.
+5. **Settings → Networking → Generate Domain**, lalu buka domain tersebut.
+
+Catatan:
+- Aplikasi membaca `MYSQL_URL` / `DATABASE_URL` (`mysql://user:pass@host:port/db`); jika tidak ada, memakai `DB_*`.
+- Bukti transfer yang diunggah tersimpan di disk container dan hilang saat redeploy, kecuali Anda menambahkan
+  Volume Railway yang di-mount ke `/app/storage/uploads`.
+- Reset data demo di Railway: buka service aplikasi → tab shell/command, jalankan `php bin/seed.php`.
+
 ## Akun demo
 
 Semua akun memakai kata sandi **`password123`** (diatur di `.env`: `DEMO_PASSWORD`). Di halaman login, klik nama akun untuk masuk langsung. Panel akun demo bisa disembunyikan dengan `DEMO_MODE=false`.

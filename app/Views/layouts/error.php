@@ -11,6 +11,7 @@ declare(strict_types=1);
 <html lang="id">
 <head>
     <meta charset="utf-8">
+    <?php if (config('app.demo')): ?><meta name="robots" content="noindex, nofollow"><?php endif; /* demo: jangan diindeks mesin pencari */ ?>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#233d4d">
     <title><?= e($title ?? 'Terjadi kesalahan') ?> · <?= e(config('app.name')) ?></title>

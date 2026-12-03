@@ -16,6 +16,7 @@ $title = $title ?? 'Beranda';
 <html lang="id">
 <head>
     <meta charset="utf-8">
+    <?php if (config('app.demo')): ?><meta name="robots" content="noindex, nofollow"><?php endif; /* demo: jangan diindeks mesin pencari */ ?>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#233d4d">
     <title><?= e($title) ?> · <?= e(config('app.name')) ?></title>

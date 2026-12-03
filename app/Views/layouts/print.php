@@ -11,6 +11,7 @@ declare(strict_types=1);
 <html lang="id">
 <head>
     <meta charset="utf-8">
+    <?php if (config('app.demo')): ?><meta name="robots" content="noindex, nofollow"><?php endif; /* demo: jangan diindeks mesin pencari */ ?>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($title ?? 'Cetak') ?> · <?= e(config('app.name')) ?></title>
     <link rel="icon" href="<?= asset('img/favicon.png') ?>" type="image/png">

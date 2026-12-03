@@ -38,7 +38,7 @@ use App\Modules\Bookings\Barcode;
                 <small>Kode tiket</small>
                 <strong class="mono"><?= e($ticket['ticket_code']) ?></strong>
                 <?= Barcode::svg((string) $ticket['ticket_code']) ?>
-                <small>Cek keaslian: <?= e(parse_url((string) config('app.url'), PHP_URL_HOST) ?: 'kaib2b.test') ?>/cek-tiket</small>
+                <small>Cek keaslian: <?= e(explode(':', (string) ($_SERVER['HTTP_HOST'] ?? ''))[0] ?: (parse_url((string) config('app.url'), PHP_URL_HOST) ?: 'kaib2b.test')) ?>/cek-tiket</small>
             </div>
         </div>
         <footer class="eticket__foot">
