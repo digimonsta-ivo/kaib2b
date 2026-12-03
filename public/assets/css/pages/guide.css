@@ -1,0 +1,350 @@
+/* ==========================================================================
+   Halaman panduan pengguna (/panduan). Mobile first: daftar isi berupa chip
+   yang bisa digeser; di >=1024px menjadi kolom kiri yang menempel (sticky).
+   ========================================================================== */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+.guide-hero {
+  padding: var(--space-10) 0 var(--space-8);
+  background: radial-gradient(120% 90% at 100% 0%, rgba(254, 127, 45, 0.28), transparent 55%), var(--primary-deep);
+  color: #fff;
+}
+
+.guide-hero h1 {
+  color: #fff;
+  font-size: var(--fs-3xl);
+  letter-spacing: var(--display-tracking);
+  margin: var(--space-2) 0;
+}
+
+.guide-hero__lead {
+  max-width: 62ch;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.guide-hero .eyebrow {
+  color: var(--accent);
+}
+
+.guide-hero__ghost {
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+.guide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  padding-top: var(--space-6);
+  padding-bottom: var(--space-12);
+}
+
+.guide > * {
+  min-width: 0;
+}
+
+/* ---------- Daftar isi ---------- */
+.guide__toc {
+  position: sticky;
+  top: 64px;
+  z-index: 2;
+  margin: 0 calc(var(--space-4) * -1);
+  padding: var(--space-2) var(--space-4);
+  background: color-mix(in srgb, var(--shell) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.guide__toc-title {
+  display: none;
+}
+
+.guide__toc ol {
+  display: flex;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.guide__toc a {
+  display: block;
+  white-space: nowrap;
+  padding: 6px 12px;
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+  text-decoration: none;
+  transition: background-color var(--dur-1) var(--ease), color var(--dur-1) var(--ease);
+}
+
+.guide__toc a:hover {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+/* ---------- Isi ---------- */
+.guide-section {
+  padding: var(--space-6) 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.guide-section:last-child {
+  border-bottom: 0;
+}
+
+.guide-section h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  font-size: var(--fs-xl);
+  margin: 0 0 var(--space-3);
+}
+
+.guide-section h3 {
+  font-size: var(--fs-md);
+  margin: var(--space-5) 0 var(--space-2);
+}
+
+.guide-section p {
+  max-width: 72ch;
+  color: var(--ink-2);
+}
+
+.guide-section code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  padding: 1px 6px;
+  border-radius: var(--r-xs);
+  background: var(--surface-3);
+}
+
+.guide-section .callout {
+  margin-top: var(--space-4);
+}
+
+.guide-num {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-md);
+  background: var(--primary);
+  color: #fff;
+  font-size: var(--fs-sm);
+  flex: none;
+}
+
+/* Langkah bernomor */
+.g-steps {
+  counter-reset: step;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+  max-width: 72ch;
+}
+
+.g-steps > li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 40px;
+  color: var(--ink-2);
+}
+
+.g-steps > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: -1px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+
+.g-list {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 72ch;
+  padding-left: 1.2em;
+  color: var(--ink-2);
+}
+
+/* Kartu peran & metode bayar */
+.g-roles,
+.g-methods {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.g-role,
+.g-method {
+  padding: var(--space-4);
+  border-radius: var(--r-xl);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.g-role--accent {
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+  background: var(--accent-soft);
+}
+
+.g-role__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-md);
+  background: var(--primary);
+  color: #fff;
+}
+
+.g-role h3,
+.g-method h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 var(--space-1);
+  font-size: var(--fs-base);
+}
+
+.g-method h3 {
+  margin-top: 0;
+  color: var(--primary);
+}
+
+.g-role p,
+.g-method p {
+  font-size: var(--fs-sm);
+  margin: 0;
+}
+
+.g-role ul {
+  margin: var(--space-3) 0 0;
+  padding-left: 1.1em;
+  font-size: var(--fs-sm);
+  display: grid;
+  gap: 4px;
+}
+
+/* Diagram alur status */
+.g-flow {
+  list-style: none;
+  margin: var(--space-3) 0 var(--space-4);
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.g-flow li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: var(--fs-sm);
+}
+
+.g-flow li span:last-child {
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
+
+.g-table td:first-child {
+  font-weight: 600;
+}
+
+/* Tanya jawab */
+.g-faq {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.g-faq details {
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  padding: var(--space-3) var(--space-4);
+}
+
+.g-faq summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.g-faq details p {
+  margin: var(--space-2) 0 0;
+  font-size: var(--fs-sm);
+}
+
+@media (min-width: 640px) {
+  .g-methods { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .g-flow { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1024px) {
+  .guide {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: var(--space-10);
+  }
+
+  .guide__toc {
+    top: 88px;
+    align-self: start;
+    margin: var(--space-6) 0 0;
+    padding: 0;
+    background: none;
+    backdrop-filter: none;
+    border: 0;
+  }
+
+  .guide__toc-title {
+    display: block;
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 var(--space-2);
+  }
+
+  .guide__toc ol {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .guide__toc a {
+    background: none;
+    box-shadow: none;
+    border-radius: var(--r-sm);
+  }
+
+  .g-roles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .guide-hero h1 { font-size: var(--fs-4xl); }
+}
